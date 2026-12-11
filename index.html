@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hedgerow &amp; Stone — Garden design in the Hudson Valley</title>
+<meta name="description" content="Garden design, planting and stonework for the long view. A demo website concept for a landscape design studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f1ebdd; --cream-2:#e7dfcd; --ink:#1d231c; --forest:#243528;
+    --moss:#5f6f4e; --clay:#a5502f; --line:#c9c0ac; --muted:#6f6b5d;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.65 Karla,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{width:min(1200px,90vw);margin:0 auto}
+  .demo{background:var(--forest);color:var(--cream);font:600 11px/1 Karla,sans-serif;letter-spacing:.16em;text-transform:uppercase;text-align:center;padding:8px 12px}
+  .nav{display:flex;align-items:center;gap:36px;padding:24px 0;border-bottom:1px solid var(--line)}
+  .brand{font-family:Fraunces,serif;font-size:24px;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:baseline;gap:7px}
+  .brand i{font-style:italic;color:var(--clay)}
+  .nav nav{margin-left:auto;display:flex;gap:30px;font-size:14px;color:var(--muted)}
+  .nav nav a{text-decoration:none;padding-bottom:2px;border-bottom:1px solid transparent}
+  .nav nav a:hover{border-color:var(--clay);color:var(--ink)}
+  .nav .tel{font-size:14px;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:1px}
+  .hero{position:relative;margin:0;height:min(78vh,680px);min-height:460px;overflow:hidden;border-bottom:1px solid var(--line)}
+  .hero img{width:100%;height:100%;object-fit:cover;object-position:center 55%;filter:saturate(.92) contrast(1.02)}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,24,17,.15) 0%,rgba(17,24,17,.05) 45%,rgba(17,24,17,.72) 100%)}
+  .hero-copy{position:absolute;left:0;right:0;bottom:0;z-index:2;padding-bottom:46px;color:var(--cream)}
+  .hero-copy .wrap{display:flex;align-items:flex-end;gap:40px;justify-content:space-between;flex-wrap:wrap}
+  .hero-copy .eyebrow{font:500 11px/1 Karla,sans-serif;letter-spacing:.2em;text-transform:uppercase;margin:0 0 16px;display:flex;align-items:center;gap:12px}
+  .hero-copy .eyebrow::before{content:"";width:34px;height:1px;background:var(--cream)}
+  .hero-copy h1{font-family:Fraunces,serif;font-weight:300;font-size:clamp(46px,7vw,100px);line-height:.96;letter-spacing:-.035em;margin:0;max-width:14ch}
+  .hero-copy h1 em{font-style:italic;font-weight:400}
+  .hero-note{max-width:250px;font-size:13px;line-height:1.5;color:#e4ddcb;padding-bottom:8px}
+  .hero-note b{display:block;font-weight:600;color:var(--cream);margin-bottom:4px}
+  .intro{padding:86px 0 70px}
+  .intro-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:70px;align-items:start}
+  .intro h2{font-family:Fraunces,serif;font-weight:300;font-size:clamp(32px,3.8vw,52px);line-height:1.14;letter-spacing:-.02em;margin:0}
+  .intro h2 em{font-style:italic;color:var(--clay)}
+  .intro .body p{margin:0 0 18px;color:#454a3e;max-width:48ch}
+  .intro .body p:first-child::first-letter{font-family:Fraunces,serif;font-size:52px;float:left;line-height:.8;padding:6px 8px 0 0;color:var(--clay)}
+  .marker{font:500 11px/1 Karla,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px;margin-bottom:20px}
+  .marker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--clay)}
+  .services{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .service{display:grid;grid-template-columns:110px 1fr 1.1fr;gap:36px;padding:32px 0;border-bottom:1px solid var(--line);align-items:start}
+  .service:last-child{border-bottom:0}
+  .service .n{font:400 13px/1.4 Karla,sans-serif;color:var(--clay);letter-spacing:.08em}
+  .service h3{font-family:Fraunces,serif;font-weight:400;font-size:clamp(26px,3vw,38px);line-height:1.08;letter-spacing:-.02em;margin:0}
+  .service p{margin:0;color:var(--muted);font-size:15px;max-width:44ch}
+  .service p span{display:block;margin-top:8px;color:var(--ink);font-size:13px}
+  .work{padding:88px 0}
+  .work-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:30px}
+  .work-head h2{font-family:Fraunces,serif;font-weight:300;font-size:clamp(32px,4.2vw,56px);line-height:1;letter-spacing:-.025em;margin:0;max-width:12ch}
+  .work-head p{max-width:30ch;color:var(--muted);font-size:14px;margin:0 0 6px;text-align:right}
+  .work-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:20px;align-items:stretch}
+  .work-photo{position:relative;overflow:hidden;background:#d8d1c0}
+  .work-photo img{width:100%;height:100%;min-height:420px;object-fit:cover;display:block}
+  .work-photo figcaption{position:absolute;left:0;bottom:0;background:var(--cream);padding:10px 14px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .work-side{background:var(--cream-2);padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+  .work-side blockquote{margin:0;font-family:Fraunces,serif;font-size:clamp(22px,2.2vw,30px);line-height:1.3;font-weight:300;letter-spacing:-.01em}
+  .work-side blockquote em{color:var(--clay)}
+  .work-side .who{font-size:12px;color:var(--muted);letter-spacing:.04em}
+  .work-side .who b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+  .process{padding:0 0 90px}
+  .process-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+  .phase{padding:26px 26px 0;border-left:1px solid var(--line)}
+  .phase:first-child{border-left:0;padding-left:0}
+  .phase .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--clay)}
+  .phase h3{font-family:Fraunces,serif;font-weight:400;font-size:26px;margin:12px 0 8px;letter-spacing:-.01em}
+  .phase p{font-size:14px;color:var(--muted);margin:0;max-width:34ch}
+  .contact{background:var(--forest);color:var(--cream);padding:74px 0}
+  .contact .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:center}
+  .contact h2{font-family:Fraunces,serif;font-weight:300;font-size:clamp(38px,5vw,68px);line-height:1;letter-spacing:-.03em;margin:0;max-width:14ch}
+  .contact h2 em{font-style:italic;color:#d3b48c}
+  .contact p{color:#c6cbbd;font-size:15px;max-width:38ch;margin:0 0 24px}
+  .contact a.mail{display:inline-block;color:var(--cream);font-family:Fraunces,serif;font-size:clamp(22px,2.6vw,32px);text-decoration:none;border-bottom:1px solid #7e8a76;padding-bottom:4px}
+  .contact a.mail:hover{color:#d3b48c;border-color:#d3b48c}
+  .contact .meta{font-size:12px;color:#9aa592;line-height:1.8;border-left:1px solid #43503f;padding-left:20px}
+  footer{padding:26px 0;font-size:11px;color:var(--muted)}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+  footer a{color:var(--muted)}
+  .credit{max-width:62ch;line-height:1.5}
+  @media(max-width:900px){
+    .nav nav{display:none}
+    .nav .tel{margin-left:auto}
+    .hero{height:74vh}
+    .hero-copy{padding-bottom:30px}
+    .hero-note{display:none}
+    .intro-grid,.work-grid,.contact .wrap{grid-template-columns:1fr;gap:30px}
+    .service{grid-template-columns:44px 1fr;gap:14px}
+    .service p{grid-column:2}
+    .work-head{display:block}
+    .work-head p{text-align:left;margin-top:12px}
+    .work-photo img{min-height:340px}
+    .process-grid{grid-template-columns:1fr}
+    .phase{border-left:0;border-top:1px solid var(--line);padding:22px 0}
+    .phase:first-child{border-top:0}
+    .intro,.work{padding:60px 0}
+  }
+</style>
+</head>
+<body>
+<div class="demo">Demo website concept — not an active studio</div>
+<div class="wrap"><div class="nav">
+  <a class="brand" href="#">Hedgerow <i>&amp;</i> Stone</a>
+  <nav><a href="#approach">Approach</a><a href="#services">Services</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
+  <a class="tel" href="tel:+18455550119">(845) 555-0119</a>
+</div></div>
+
+<figure class="hero">
+  <img src="assets/img/tuin-van-het-huis-kersbergen.webp" width="1024" height="745" alt="A long flower border edging a lawn path in a mature garden" fetchpriority="high">
+  <div class="hero-copy"><div class="wrap">
+    <div>
+      <p class="eyebrow">Garden design · Hudson Valley</p>
+      <h1>Gardens that get <em>better</em> with time.</h1>
+    </div>
+    <div class="hero-note">
+      <b>Planting, stone and quiet structure.</b>
+      We design for the tenth spring, not the first photograph.
+    </div>
+  </div></div>
+</figure>
+
+<section class="intro" id="approach"><div class="wrap intro-grid">
+  <h2>We begin with the ground, the light, and the way you actually <em>use</em> the garden.</h2>
+  <div class="body">
+    <p>A garden is not a room you install. It is a living system that will change every season, whether or not anyone planned for it. Our work is to give that change a direction.</p>
+    <p>Hedgerow &amp; Stone is a small studio working across the Hudson Valley and western Connecticut. We take on a handful of projects each year — from a single courtyard to a full acre of beds, paths and stone.</p>
+    <p>No trucks wrapped in logos. No crew of forty. Just a designer, a horticulturist and the craftspeople a site actually needs.</p>
+  </div>
+</div></section>
+
+<div class="wrap"><div class="marker">What we do</div></div>
+<section class="services"><div class="wrap">
+  <div class="service"><span class="n">01 / Design</span><h3>Garden master plans</h3><p>A measured plan for the whole site: circulation, structure, beds, trees and the long view. Phased so the garden can grow with the budget.<span>From $2,400 · 3–6 weeks</span></p></div>
+  <div class="service"><span class="n">02 / Planting</span><h3>Planting plans &amp; sourcing</h3><p>Right plant, right place, with a palette that has something to say in every month. We source from regional growers and plant with our own hands.<span>Priced per site</span></p></div>
+  <div class="service"><span class="n">03 / Structure</span><h3>Stone, paths &amp; edges</h3><p>Dry-laid walls, bluestone paths, steps and gravel courts. Built by masons we've worked with for years, detailed to settle into the landscape.<span>Priced per site</span></p></div>
+  <div class="service"><span class="n">04 / Care</span><h3>Seasonal care &amp; pruning</h3><p>A calm maintenance rhythm for gardens we've built — and for established gardens that need a thoughtful reset.<span>Monthly visits</span></p></div>
+</div></section>
+
+<section class="work" id="work"><div class="wrap">
+  <div class="work-head">
+    <h2>A garden is never finished.</h2>
+    <p>Selected work and the thinking behind it. This one has been growing since 1914.</p>
+  </div>
+  <div class="work-grid">
+    <figure class="work-photo" style="margin:0">
+      <img src="assets/img/tuin-van-het-huis-kersbergen.webp" width="1024" height="745" alt="A mature mixed border of perennials and shrubs along a grass walk" loading="lazy">
+      <figcaption>Kersbergen garden · reference study</figcaption>
+    </figure>
+    <div class="work-side">
+      <blockquote>“The best gardens look like nobody finished them — and like somebody <em>kept showing up</em>.”</blockquote>
+      <div class="who"><b>Mara Ellison</b>Founder &amp; garden designer</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="process" id="process"><div class="wrap">
+  <div class="marker">How it goes</div>
+  <div class="process-grid">
+    <div class="phase"><div class="k">01 — Walk</div><h3>We walk the site.</h3><p>An hour on the ground, talking about light, water, dogs, kids and how you want to spend a Sunday. No charge.</p></div>
+    <div class="phase"><div class="k">02 — Draw</div><h3>We draw the long view.</h3><p>A master plan with phases, plant lists and a realistic budget. You see the whole garden before a single plant goes in.</p></div>
+    <div class="phase"><div class="k">03 — Grow</div><h3>We build it slowly.</h3><p>Structure first, then soil, then planting. The garden starts working immediately and keeps improving as it matures.</p></div>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <div>
+    <div class="marker" style="color:#9aa592">Start a conversation</div>
+    <h2>Tell us about the <em>ground</em> you have.</h2>
+  </div>
+  <div>
+    <p>A short note about the site, the light and what you'd like the garden to do is enough to begin. We'll reply within two working days.</p>
+    <a class="mail" href="mailto:hello@hedgerowandstone.demo">hello@hedgerowandstone.demo</a>
+    <div class="meta" style="margin-top:24px">Hudson Valley, NY · western CT<br>Site visits Tuesday–Friday<br>Est. 2016</div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>Hedgerow &amp; Stone · Demo concept, not a real studio.</span>
+  <span class="credit">Photo: “Tuin van het huis Kersbergen” by Rijksmuseum, CC0, via Rawpixel / Wikimedia Commons.</span>
+  <a href="../">All demos</a>
+</div></footer>
+</body>
+</html>
